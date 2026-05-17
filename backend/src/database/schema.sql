@@ -1,5 +1,7 @@
 -- =============================================================================
 -- GRANOTEC — SQL Server schema
+-- Run against the target database (default: granotec).
+-- Seed data: see seed.sql (Phase 3).
 -- =============================================================================
 
 IF DB_ID(N'granotec') IS NULL
