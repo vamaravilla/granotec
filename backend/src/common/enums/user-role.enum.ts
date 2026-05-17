@@ -1,0 +1,6 @@
+export enum UserRole {
+  CLIENT = 'CLIENT',
+  COORDINATOR = 'COORDINATOR',
+  WEIGHER = 'WEIGHER',
+  SUPERVISOR = 'SUPERVISOR',
+}

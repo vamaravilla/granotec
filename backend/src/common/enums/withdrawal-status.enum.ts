@@ -1,0 +1,7 @@
+export enum WithdrawalStatus {
+  PENDING = 'PENDING',
+  APPROVED = 'APPROVED',
+  IN_DISPATCH = 'IN_DISPATCH',
+  COMPLETED = 'COMPLETED',
+  REJECTED = 'REJECTED',
+}
