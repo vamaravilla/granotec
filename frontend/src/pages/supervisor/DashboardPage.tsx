@@ -172,13 +172,13 @@ export function DashboardPage() {
         </Grid>
         <Grid size={{ xs: 12, md: 5 }}>
           <Typography variant="h6" gutterBottom>
-            Top clients ({month})
+            Clientes principales ({month})
           </Typography>
           <TableContainer component={Paper}>
             <Table size="small">
               <TableHead>
                 <TableRow>
-                  <TableCell>Client</TableCell>
+                  <TableCell>Cliente</TableCell>
                   <TableCell align="right">Volumen (MT)</TableCell>
                 </TableRow>
               </TableHead>

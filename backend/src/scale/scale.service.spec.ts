@@ -49,6 +49,35 @@ describe('ScaleService', () => {
     expect(scaleEventRepo.save).not.toHaveBeenCalled();
   });
 
+  it('receiveWeight is idempotent — second call with same external id does not insert', async () => {
+    const existing = { id: 7, scaleEventExternalId: 'EXT-001', netWeightMt: 15 };
+    scaleEventRepo.findOne.mockResolvedValue(existing);
+
+    const first = await service.receiveWeight(dto);
+    const second = await service.receiveWeight(dto);
+
+    expect(first).toBe(existing);
+    expect(second).toBe(existing);
+    expect(scaleEventRepo.save).not.toHaveBeenCalled();
+    expect(scaleEventRepo.findOne).toHaveBeenCalledTimes(2);
+  });
+
+  it('creates a new scale event when external id is new and order is ACTIVE', async () => {
+    scaleEventRepo.findOne.mockResolvedValue(null);
+    dispatchOrderRepo.findOne.mockResolvedValue({
+      id: 1,
+      status: DispatchOrderStatus.ACTIVE,
+    });
+    scaleEventRepo.save.mockResolvedValue({ id: 20, ...dto });
+    scaleEventRepo.findOne
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce({ id: 20, netWeightMt: 15 });
+
+    await service.receiveWeight(dto);
+
+    expect(scaleEventRepo.save).toHaveBeenCalledTimes(1);
+  });
+
   it('throws 422 when dispatch order is not ACTIVE', async () => {
     scaleEventRepo.findOne.mockResolvedValue(null);
     dispatchOrderRepo.findOne.mockResolvedValue({

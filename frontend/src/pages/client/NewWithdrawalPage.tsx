@@ -53,7 +53,7 @@ export function NewWithdrawalPage() {
     setSuccess('');
     const qty = Number(requestedQtyMt);
     if (qty > available) {
-      setError(`Quantity cannot exceed available balance (${available} MT)`);
+      setError(`La cantidad no puede exceder el saldo disponible (${available} MT)`);
       return;
     }
     setLoading(true);
@@ -63,7 +63,7 @@ export function NewWithdrawalPage() {
         requestedQtyMt: qty,
         desiredDate,
       });
-      setSuccess('Withdrawal request submitted.');
+      setSuccess('Solicitud de retiro enviada.');
       setTimeout(() => navigate('/client/withdrawals'), 1200);
     } catch (err) {
       setError(getErrorMessage(err));
@@ -126,7 +126,7 @@ export function NewWithdrawalPage() {
           />
           <Box sx={{ mt: 2, display: 'flex', gap: 1 }}>
             <Button type="submit" variant="contained" disabled={loading}>
-              {loading ? <CircularProgress size={22} /> : 'Submit request'}
+              {loading ? <CircularProgress size={22} /> : 'Enviar solicitud'}
             </Button>
             <Button component={RouterLink} to="/client/balances">
               Cancel

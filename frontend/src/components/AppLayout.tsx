@@ -19,13 +19,13 @@ interface NavItem {
 
 const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
   CLIENT: [
-    { label: 'My Balances', path: '/client/balances' },
-    { label: 'New Request', path: '/client/withdrawals/new' },
-    { label: 'My Requests', path: '/client/withdrawals' },
+    { label: 'Mis Balances', path: '/client/balances' },
+    { label: 'Nueva Solicitud', path: '/client/withdrawals/new' },
+    { label: 'Mis Solicitudes', path: '/client/withdrawals' },
   ],
-  COORDINATOR: [{ label: 'Pending Requests', path: '/coordinator/requests' }],
-  WEIGHER: [{ label: 'Truck Queue', path: '/weigher/trucks' }],
-  SUPERVISOR: [{ label: 'Dashboard', path: '/supervisor/dashboard' }],
+  COORDINATOR: [{ label: 'Solicitudes Pendientes', path: '/coordinator/requests' }],
+  WEIGHER: [{ label: 'Cola de Camiones', path: '/weigher/trucks' }],
+  SUPERVISOR: [{ label: 'Panel de Control', path: '/supervisor/dashboard' }],
 };
 
 export function AppLayout() {
@@ -68,7 +68,7 @@ export function AppLayout() {
           <Typography variant="body2" sx={{ mr: 2, opacity: 0.9 }}>
             {user.name} · {user.role}
           </Typography>
-          <IconButton color="inherit" onClick={handleLogout} title="Logout">
+          <IconButton color="inherit" onClick={handleLogout} title="Cerrar sesión">
             <LogoutIcon />
           </IconButton>
         </Toolbar>

@@ -27,14 +27,14 @@ async function bootstrap() {
     .setTitle('GRANOTEC Dispatch API')
     .setDescription(
       [
-        'REST API para el sistema de gestión de envíos de GRANOTEC.',
+        'REST API for the GRANOTEC dispatch management system.',
         '',
-        '**Authentication:** Use `POST /auth/login` para obtener un JWT, luego de click  en **Authorize** e ingrese el `Bearer <token>`.',
+        '**Authentication:** Use `POST /auth/login` to obtain a JWT, then click **Authorize** and enter `Bearer <token>`.',
         '',
-        '**Scale integration:** `POST /scale/weight` es publico; seteat `x-api-key` when `SCALE_API_KEY` is configured.',
+        '**Scale integration:** `POST /scale/weight` is public; set `x-api-key` when `SCALE_API_KEY` is configured.',
         '',
         '**Seed users** (password `Password123!`):',
-        '- client@granotec.local (CLIENTE)',
+        '- client@granotec.local (CLIENT)',
         '- coordinator@granotec.local (COORDINATOR)',
         '- weigher@granotec.local (WEIGHER)',
         '- supervisor@granotec.local (SUPERVISOR)',

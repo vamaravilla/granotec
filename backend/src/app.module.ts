@@ -6,6 +6,7 @@ import { AuthModule } from './auth/auth.module';
 import { CommonModule } from './common/common.module';
 import { getDatabaseConfig } from './config/database.config';
 import { DashboardModule } from './dashboard/dashboard.module';
+import { FacilitiesModule } from './facilities/facilities.module';
 import { DatabaseModule } from './database/database.module';
 import { DispatchModule } from './dispatch/dispatch.module';
 import { InventoryModule } from './inventory/inventory.module';
@@ -23,6 +24,7 @@ import { WithdrawalModule } from './withdrawal/withdrawal.module';
     ScaleModule,
     DispatchModule,
     DashboardModule,
+    FacilitiesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

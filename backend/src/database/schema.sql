@@ -1,7 +1,5 @@
 -- =============================================================================
 -- GRANOTEC — SQL Server schema
--- Run against the target database (default: granotec).
--- Seed data: see seed.sql (Phase 3).
 -- =============================================================================
 
 IF DB_ID(N'granotec') IS NULL
@@ -14,7 +12,7 @@ USE granotec;
 GO
 
 -- ---------------------------------------------------------------------------
--- users
+-- usuarios
 -- ---------------------------------------------------------------------------
 IF OBJECT_ID(N'dbo.users', N'U') IS NULL
 BEGIN
@@ -33,7 +31,7 @@ END
 GO
 
 -- ---------------------------------------------------------------------------
--- clients
+-- clientes
 -- ---------------------------------------------------------------------------
 IF OBJECT_ID(N'dbo.clients', N'U') IS NULL
 BEGIN
@@ -65,7 +63,7 @@ END
 GO
 
 -- ---------------------------------------------------------------------------
--- facilities
+-- instalaciones
 -- ---------------------------------------------------------------------------
 IF OBJECT_ID(N'dbo.facilities', N'U') IS NULL
 BEGIN
@@ -82,7 +80,7 @@ END
 GO
 
 -- ---------------------------------------------------------------------------
--- inventory_entries
+-- entradas de inventario
 -- ---------------------------------------------------------------------------
 IF OBJECT_ID(N'dbo.inventory_entries', N'U') IS NULL
 BEGIN
@@ -104,7 +102,7 @@ END
 GO
 
 -- ---------------------------------------------------------------------------
--- withdrawal_requests
+-- solicitudes de retiro
 -- ---------------------------------------------------------------------------
 IF OBJECT_ID(N'dbo.withdrawal_requests', N'U') IS NULL
 BEGIN
@@ -132,7 +130,7 @@ END
 GO
 
 -- ---------------------------------------------------------------------------
--- dispatch_orders
+-- Ordenes de despacho
 -- ---------------------------------------------------------------------------
 IF OBJECT_ID(N'dbo.dispatch_orders', N'U') IS NULL
 BEGIN
@@ -157,7 +155,7 @@ END
 GO
 
 -- ---------------------------------------------------------------------------
--- scale_events
+-- eventos de balanza
 -- ---------------------------------------------------------------------------
 IF OBJECT_ID(N'dbo.scale_events', N'U') IS NULL
 BEGIN
@@ -180,7 +178,7 @@ END
 GO
 
 -- ---------------------------------------------------------------------------
--- truck_departures
+-- Salidas de camiones
 -- ---------------------------------------------------------------------------
 IF OBJECT_ID(N'dbo.truck_departures', N'U') IS NULL
 BEGIN
@@ -203,7 +201,7 @@ END
 GO
 
 -- ---------------------------------------------------------------------------
--- audit_logs
+-- registros de auditoría
 -- ---------------------------------------------------------------------------
 IF OBJECT_ID(N'dbo.audit_logs', N'U') IS NULL
 BEGIN
@@ -226,9 +224,9 @@ END
 GO
 
 -- ---------------------------------------------------------------------------
--- inventory_balances (computed view)
--- total_entries: sum of all inventory entry quantities (supports negative adjustments)
--- total_dispatched: sum of net weight from AUTHORIZED truck departures
+-- balances de inventario (view calculada)
+-- total_entries: suma de todas las cantidades de entrada de inventario (soporta ajustes negativos)
+-- total_dispatched: suma del peso neto de las salidas de camiones AUTORIZADAS
 -- available_balance: total_entries - total_dispatched
 -- ---------------------------------------------------------------------------
 CREATE OR ALTER VIEW dbo.inventory_balances AS

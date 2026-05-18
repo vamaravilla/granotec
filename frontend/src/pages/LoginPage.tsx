@@ -17,8 +17,7 @@ export function LoginPage() {
   const { login, isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('client@granotec.local');
-  //const [password, setPassword] = useState('Password123!');
-  const [clientId, setClientId] = useState('');
+  const [password, setPassword] = useState('Password123!');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -34,7 +33,7 @@ export function LoginPage() {
       const loggedIn = await login(
         email,
         password,
-        clientId ? Number(clientId) : undefined,
+        undefined,
       );
       navigate(getRoleHomePath(loggedIn.role));
     } catch (err) {
@@ -87,14 +86,6 @@ export function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               required
             />
-            <TextField
-              fullWidth
-              label="ID del Cliente (opcional, para usuarios CLIENT)"
-              margin="normal"
-              value={clientId}
-              onChange={(e) => setClientId(e.target.value)}
-              helperText="Dejar en blanco para usar la primera empresa vinculada"
-            />
             <Button
               fullWidth
               type="submit"
@@ -103,7 +94,7 @@ export function LoginPage() {
               sx={{ mt: 2 }}
               disabled={loading}
             >
-              {loading ? <CircularProgress size={24} /> : 'Sign in'}
+              {loading ? <CircularProgress size={24} /> : 'Iniciar sesión'}
             </Button>
           </Box>
         </CardContent>

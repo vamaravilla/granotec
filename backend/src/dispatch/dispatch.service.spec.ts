@@ -65,7 +65,8 @@ describe('DispatchService', () => {
     service = module.get(DispatchService);
   });
 
-  it('authorize throws when net weight exceeds remaining authorized balance', async () => {
+  describe('authorize', () => {
+    it('throws UnprocessableEntityException when net weight exceeds remaining authorized balance', async () => {
     scaleEventRepo.findOne.mockResolvedValue({
       id: 10,
       netWeightMt: '200',
@@ -83,5 +84,28 @@ describe('DispatchService', () => {
       UnprocessableEntityException,
     );
     expect(truckDepartureRepo.save).not.toHaveBeenCalled();
+    });
+
+    it('authorizes departure when net weight is within remaining balance', async () => {
+      scaleEventRepo.findOne.mockResolvedValue({
+        id: 10,
+        netWeightMt: '50',
+        truckDeparture: null,
+        dispatchOrder: {
+          id: 1,
+          status: DispatchOrderStatus.ACTIVE,
+          authorizedQtyMt: '500',
+          withdrawalRequest: { clientId: 1, productId: 1 },
+        },
+      });
+      mockQb.getRawOne.mockResolvedValue({ total: '100' });
+
+      const result = await service.authorize(10, user);
+
+      expect(result.success).toBe(true);
+      expect(truckDepartureRepo.save).toHaveBeenCalled();
+      expect(inventoryEntryRepo.save).toHaveBeenCalled();
+      expect(auditService.log).toHaveBeenCalled();
+    });
   });
 });

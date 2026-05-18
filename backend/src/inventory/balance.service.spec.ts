@@ -56,21 +56,35 @@ describe('BalanceService', () => {
     service = module.get(BalanceService);
   });
 
-  it('getAvailableBalance subtracts pending/approved reservations', async () => {
-    mockQueryBuilder.getRawOne
-      .mockResolvedValueOnce({ total: '10000' })
-      .mockResolvedValueOnce({ total: '2000' })
-      .mockResolvedValueOnce({ total: '1500' });
+  describe('getAvailableBalance', () => {
+    it('subtracts pending and approved withdrawal reservations from inventory balance', async () => {
+      // entries 10000 - dispatched 2000 = balance 8000; reserved 1500 → available 6500
+      mockQueryBuilder.getRawOne
+        .mockResolvedValueOnce({ total: '10000' })
+        .mockResolvedValueOnce({ total: '2000' })
+        .mockResolvedValueOnce({ total: '1500' });
 
-    const available = await service.getAvailableBalance(1, 1);
+      const available = await service.getAvailableBalance(1, 1);
 
-    expect(available).toBe(6500);
-    expect(mockQueryBuilder.andWhere).toHaveBeenCalledWith(
-      'wr.status IN (:...statuses)',
-      {
-        statuses: [WithdrawalStatus.PENDING, WithdrawalStatus.APPROVED],
-      },
-    );
+      expect(available).toBe(6500);
+      expect(mockQueryBuilder.andWhere).toHaveBeenCalledWith(
+        'wr.status IN (:...statuses)',
+        {
+          statuses: [WithdrawalStatus.PENDING, WithdrawalStatus.APPROVED],
+        },
+      );
+    });
+
+    it('returns full balance when no reservations exist', async () => {
+      mockQueryBuilder.getRawOne
+        .mockResolvedValueOnce({ total: '5000' })
+        .mockResolvedValueOnce({ total: '1000' })
+        .mockResolvedValueOnce({ total: '0' });
+
+      const available = await service.getAvailableBalance(2, 3);
+
+      expect(available).toBe(4000);
+    });
   });
 
   it('getBalance returns entries minus dispatched', async () => {

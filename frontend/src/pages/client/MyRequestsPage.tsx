@@ -42,7 +42,7 @@ export function MyRequestsPage() {
   return (
     <>
       <Typography variant="h5" gutterBottom>
-        My Withdrawal Requests
+        Mis solicitudes de retiro
       </Typography>
       {error && (
         <Alert severity="error" sx={{ mb: 2 }}>

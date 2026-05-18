@@ -143,13 +143,13 @@ export function PendingRequestsPage() {
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
           <TextField
             select
-            label="Client"
+            label="Cliente"
             size="small"
             sx={{ minWidth: 180 }}
             value={clientId}
             onChange={(e) => setClientId(e.target.value)}
           >
-            <MenuItem value="">All</MenuItem>
+            <MenuItem value="">Todos</MenuItem>
             {clients.map(([id, name]) => (
               <MenuItem key={id} value={String(id)}>
                 {name}
@@ -164,7 +164,7 @@ export function PendingRequestsPage() {
             value={productId}
             onChange={(e) => setProductId(e.target.value)}
           >
-            <MenuItem value="">All</MenuItem>
+            <MenuItem value="">Todos</MenuItem>
             {products.map(([id, name]) => (
               <MenuItem key={id} value={String(id)}>
                 {name}
@@ -193,7 +193,7 @@ export function PendingRequestsPage() {
             <TableHead>
               <TableRow>
                 <TableCell>ID</TableCell>
-                <TableCell>Client</TableCell>
+                <TableCell>Cliente</TableCell>
                 <TableCell>Producto</TableCell>
                 <TableCell align="right">Cantidad (MT)</TableCell>
                 <TableCell>Fecha deseada</TableCell>
@@ -217,14 +217,14 @@ export function PendingRequestsPage() {
                       onClick={() => openApprove(row)}
                       sx={{ mr: 1 }}
                     >
-                      Approve
+                      Aprobar
                     </Button>
                     <Button
                       size="small"
                       color="error"
                       onClick={() => setRejectTarget(row)}
                     >
-                      Reject
+                      Rechazar
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -232,7 +232,7 @@ export function PendingRequestsPage() {
               {!requests.length && (
                 <TableRow>
                   <TableCell colSpan={6} align="center">
-                    No pending requests
+                    No hay solicitudes pendientes
                   </TableCell>
                 </TableRow>
               )}
@@ -247,12 +247,12 @@ export function PendingRequestsPage() {
         maxWidth="sm"
         fullWidth
       >
-        <DialogTitle>Approve request #{approveTarget?.id}</DialogTitle>
+        <DialogTitle>Aprobar solicitud #{approveTarget?.id}</DialogTitle>
         <DialogContent>
           <TextField
             select
             fullWidth
-            label="Source facility"
+            label="Instalación de origen"
             margin="normal"
             value={facilityId}
             onChange={(e) => setFacilityId(e.target.value)}
@@ -266,7 +266,7 @@ export function PendingRequestsPage() {
           </TextField>
           <TextField
             fullWidth
-            label="Authorized quantity (MT)"
+            label="Cantidad autorizada (MT)"
             type="number"
             margin="normal"
             value={authorizedQtyMt}
@@ -274,7 +274,7 @@ export function PendingRequestsPage() {
           />
           <TextField
             fullWidth
-            label="Valid from"
+            label="Válido desde"
             type="date"
             margin="normal"
             slotProps={{ inputLabel: { shrink: true } }}
@@ -283,7 +283,7 @@ export function PendingRequestsPage() {
           />
           <TextField
             fullWidth
-            label="Valid until"
+            label="Válido hasta"
             type="date"
             margin="normal"
             slotProps={{ inputLabel: { shrink: true } }}
@@ -292,13 +292,13 @@ export function PendingRequestsPage() {
           />
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setApproveTarget(null)}>Cancel</Button>
+          <Button onClick={() => setApproveTarget(null)}>Cancelar</Button>
           <Button
             variant="contained"
             onClick={handleApprove}
             disabled={actionLoading || !facilityId}
           >
-            Approve
+            Aprobar
           </Button>
         </DialogActions>
       </Dialog>
@@ -309,11 +309,11 @@ export function PendingRequestsPage() {
         maxWidth="sm"
         fullWidth
       >
-        <DialogTitle>Reject request #{rejectTarget?.id}</DialogTitle>
+        <DialogTitle>Rechazar solicitud #{rejectTarget?.id}</DialogTitle>
         <DialogContent>
           <TextField
             fullWidth
-            label="Rejection reason"
+            label="Motivo de rechazo"
             margin="normal"
             multiline
             rows={3}
@@ -322,7 +322,7 @@ export function PendingRequestsPage() {
           />
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setRejectTarget(null)}>Cancel</Button>
+          <Button onClick={() => setRejectTarget(null)}>Cancelar</Button>
           <Button
             color="error"
             variant="contained"

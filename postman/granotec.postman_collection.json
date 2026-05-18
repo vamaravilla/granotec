@@ -1,0 +1,424 @@
+{
+  "info": {
+    "name": "GRANOTEC Dispatch API",
+    "description": "API collection for the GRANOTEC dispatch management system.\n\nSet `base_url` (default http://localhost:3000). Run any Login request to populate `token` automatically.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "withdrawal_id", "value": "1" },
+    { "key": "dispatch_order_id", "value": "1" },
+    { "key": "scale_event_id", "value": "1" },
+    { "key": "facility_id", "value": "1" },
+    { "key": "product_id", "value": "1" },
+    { "key": "scale_external_id", "value": "SCALE-TEST-001" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login — CLIENT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  pm.collectionVariables.set('token', json.accessToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"client@granotec.local\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": "{{base_url}}/auth/login"
+          }
+        },
+        {
+          "name": "Login — COORDINATOR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('token', pm.response.json().accessToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"coordinator@granotec.local\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": "{{base_url}}/auth/login"
+          }
+        },
+        {
+          "name": "Login — WEIGHER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('token', pm.response.json().accessToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"weigher@granotec.local\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": "{{base_url}}/auth/login"
+          }
+        },
+        {
+          "name": "Login — SUPERVISOR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('token', pm.response.json().accessToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"supervisor@granotec.local\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": "{{base_url}}/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        {
+          "name": "Get balance (CLIENT)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/inventory/balance"
+          }
+        },
+        {
+          "name": "Get all balances (SUPERVISOR)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/inventory/balance/all"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Withdrawals",
+      "item": [
+        {
+          "name": "Create withdrawal (CLIENT)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": {{product_id}},\n  \"requestedQtyMt\": 100,\n  \"desiredDate\": \"2026-12-01\"\n}"
+            },
+            "url": "{{base_url}}/withdrawals"
+          }
+        },
+        {
+          "name": "List withdrawals (CLIENT)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/withdrawals"
+          }
+        },
+        {
+          "name": "List pending (COORDINATOR)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/withdrawals?clientId=&productId=&desiredDate=",
+              "host": ["{{base_url}}"],
+              "path": ["withdrawals"],
+              "query": [
+                { "key": "clientId", "value": "", "disabled": true },
+                { "key": "productId", "value": "", "disabled": true },
+                { "key": "desiredDate", "value": "", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List facilities (COORDINATOR)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/facilities"
+          }
+        },
+        {
+          "name": "Approve withdrawal (COORDINATOR)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facilityId\": {{facility_id}},\n  \"authorizedQtyMt\": 100,\n  \"validFrom\": \"2026-06-01\",\n  \"validUntil\": \"2026-06-30\"\n}"
+            },
+            "url": "{{base_url}}/withdrawals/{{withdrawal_id}}/approve"
+          }
+        },
+        {
+          "name": "Reject withdrawal (COORDINATOR)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rejectionReason\": \"Insufficient stock at facility\"\n}"
+            },
+            "url": "{{base_url}}/withdrawals/{{withdrawal_id}}/reject"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scale",
+      "item": [
+        {
+          "name": "Receive weight (new event)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-api-key", "value": "", "disabled": true }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": {{dispatch_order_id}},\n  \"truckPlate\": \"ABC-123\",\n  \"grossWeightKg\": 25000,\n  \"tareWeightKg\": 10000,\n  \"timestamp\": \"2026-05-17T10:00:00.000Z\",\n  \"scaleEventExternalId\": \"{{scale_external_id}}\"\n}"
+            },
+            "url": "{{base_url}}/scale/weight"
+          }
+        },
+        {
+          "name": "Receive weight (idempotency — duplicate)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": {{dispatch_order_id}},\n  \"truckPlate\": \"ABC-123\",\n  \"grossWeightKg\": 25000,\n  \"tareWeightKg\": 10000,\n  \"timestamp\": \"2026-05-17T10:00:00.000Z\",\n  \"scaleEventExternalId\": \"{{scale_external_id}}\"\n}"
+            },
+            "url": "{{base_url}}/scale/weight",
+            "description": "Send again with the same scaleEventExternalId — should return 200 with existing record, no duplicate row."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dispatch",
+      "item": [
+        {
+          "name": "List trucks (WEIGHER)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/dispatch/trucks"
+          }
+        },
+        {
+          "name": "Authorize truck (WEIGHER)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/dispatch/trucks/{{scale_event_id}}/authorize"
+          }
+        },
+        {
+          "name": "Reject truck (WEIGHER)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rejectionReason\": \"Weight discrepancy on scale\"\n}"
+            },
+            "url": "{{base_url}}/dispatch/trucks/{{scale_event_id}}/reject"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Summary (SUPERVISOR)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/dashboard/summary"
+          }
+        },
+        {
+          "name": "Balances (SUPERVISOR)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/dashboard/balances"
+          }
+        },
+        {
+          "name": "Volume — daily (SUPERVISOR)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/volume?period=daily",
+              "host": ["{{base_url}}"],
+              "path": ["dashboard", "volume"],
+              "query": [{ "key": "period", "value": "daily" }]
+            }
+          }
+        },
+        {
+          "name": "Volume — monthly (SUPERVISOR)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/volume?period=monthly",
+              "host": ["{{base_url}}"],
+              "path": ["dashboard", "volume"],
+              "query": [{ "key": "period", "value": "monthly" }]
+            }
+          }
+        },
+        {
+          "name": "Orders — ACTIVE (SUPERVISOR)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/orders?status=ACTIVE",
+              "host": ["{{base_url}}"],
+              "path": ["dashboard", "orders"],
+              "query": [{ "key": "status", "value": "ACTIVE" }]
+            }
+          }
+        },
+        {
+          "name": "Orders — COMPLETED (SUPERVISOR)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/orders?status=COMPLETED",
+              "host": ["{{base_url}}"],
+              "path": ["dashboard", "orders"],
+              "query": [{ "key": "status", "value": "COMPLETED" }]
+            }
+          }
+        },
+        {
+          "name": "Top clients (SUPERVISOR)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/top-clients?month=2026-05",
+              "host": ["{{base_url}}"],
+              "path": ["dashboard", "top-clients"],
+              "query": [{ "key": "month", "value": "2026-05" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/health"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -81,7 +81,7 @@ export function TruckQueuePage() {
         <Typography variant="h5" sx={{ flexGrow: 1 }}>
           Cola de camiones
         </Typography>
-        <Chip label="Auto-refresh 30s" size="small" />
+        <Chip label="Auto-actualizar 30s" size="small" />
         <Button startIcon={<RefreshIcon />} onClick={load} variant="outlined">
           Actualizar
         </Button>
@@ -96,17 +96,17 @@ export function TruckQueuePage() {
         <Card key={order.dispatchOrderId} sx={{ mb: 2 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom>
-              Order #{order.dispatchOrderId} —{' '}
-              {order.client?.companyName ?? 'Client'} /{' '}
-              {order.product?.name ?? 'Product'}
+              Orden #{order.dispatchOrderId} —{' '}
+              {order.client?.companyName ?? 'Cliente'} /{' '}
+              {order.product?.name ?? 'Producto'}
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-              Authorized: {order.authorizedQtyMt} MT · Dispatched:{' '}
-              {order.dispatchedSoFar.toFixed(3)} MT · Remaining:{' '}
+              Autorizado: {order.authorizedQtyMt} MT · Despachado:{' '}
+              {order.dispatchedSoFar.toFixed(3)} MT · Restante:{' '}
               {order.remainingAuthorized.toFixed(3)} MT
             </Typography>
             {!order.trucks.length && (
-              <Typography color="text.secondary">No trucks waiting</Typography>
+              <Typography color="text.secondary">No hay camiones esperando</Typography>
             )}
             {order.trucks.map((truck) => (
               <Box
@@ -125,7 +125,7 @@ export function TruckQueuePage() {
                   <strong>{truck.truckPlate}</strong>
                 </Typography>
                 <Typography variant="body2">
-                  Net: {truck.netWeightMt} MT
+                  Neto: {truck.netWeightMt} MT
                 </Typography>
                 <Box sx={{ flexGrow: 1 }} />
                 <Button
@@ -169,7 +169,7 @@ export function TruckQueuePage() {
           />
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setRejectId(null)}>Cancel</Button>
+          <Button onClick={() => setRejectId(null)}>Cancelar</Button>
           <Button
             color="error"
             variant="contained"

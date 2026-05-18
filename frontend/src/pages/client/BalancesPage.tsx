@@ -58,7 +58,7 @@ export function BalancesPage() {
           <TableBody>
             {balances.map((row) => (
               <TableRow key={row.productId}>
-                <TableCell>{row.productName ?? `Product #${row.productId}`}</TableCell>
+                <TableCell>{row.productName ?? `Producto #${row.productId}`}</TableCell>
                 <TableCell align="right">
                   {Number(row.availableBalance).toLocaleString(undefined, {
                     maximumFractionDigits: 3,
@@ -77,7 +77,7 @@ export function BalancesPage() {
                     component={RouterLink}
                     to={`/client/withdrawals/new?productId=${row.productId}&available=${row.availableBalance}`}
                   >
-                    Request Withdrawal
+                    Solicitar retiro
                   </Button>
                 </TableCell>
               </TableRow>
