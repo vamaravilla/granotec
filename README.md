@@ -226,6 +226,10 @@ Decisiones tomadas cuando los requisitos no eran explícitos:
 
 Pruebas unitarias de reglas críticas: `npm test` en `backend/`.
 
+## Edicion de prueba
+
+Test
+
 ## Licencia
 
 Privado / evaluación técnica — no desplegar en producción sin revisión.
